@@ -1,0 +1,4 @@
+Frame: Q0=0, Q1=0, IFG_srv=0.000 ms, IFG_net=0.000 ms, FS=34, PS_min=56, PS_max=1442, N_flows=1
+Frame: Q0=0, Q1=0, IFG_srv=33.333 ms, IFG_net=37.186 ms, FS=26, PS_min=56, PS_max=1442, N_flows=1
+Frame: Q0=0, Q1=0, IFG_srv=33.333 ms, IFG_net=27.212 ms, FS=22, PS_min=56, PS_max=1442, N_flows=1
+Frame: Q0=0, Q1=0, IFG_srv=33.333 ms, IFG_net=48.918 ms, FS=31, PS_min=56, PS_max=1442, N_flows=1
