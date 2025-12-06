@@ -1,2 +1,5 @@
 ./*.pcap
 ./*.png
+./*.mp4
+
+/home/alireza/mycg/netsim/cache/*.*

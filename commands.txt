@@ -1,0 +1,4 @@
+sudo snap install root-framework
+
+python -m venv <environment_name>
+python -m pip install <package_name> # install package!
