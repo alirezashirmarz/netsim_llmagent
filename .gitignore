@@ -1,5 +1,12 @@
 ./*.pcap
 ./*.png
 ./*.mp4
-
-/home/alireza/mycg/netsim/cache/*.*
+./*.avi
+./*.mov
+./*.mkv
+./*.flv
+./*.wmv
+./*.webm
+VC_Storage/*.*
+# Temporary files
+./*.tmp
