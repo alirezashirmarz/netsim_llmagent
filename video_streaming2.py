@@ -241,7 +241,26 @@ def start_video_receiver(h2):
 '''
 
 
+def start_video_receiver(h2):
+    """
+    Live view + recording:
+      - Shows video on screen (autovideosink)
+      - Saves H.264 to VC_Storage/output.ts
+    """
+    info('*** Starting video receiver on h2 (live view + VC_Storage/output.ts)\n')
+    h2.cmd('mkdir -p VC_Storage')
 
+    cmd = (
+        'gst-launch-1.0 -v '
+        'udpsrc port=5000 '
+        'caps="application/x-rtp,media=video,encoding-name=H264,clock-rate=90000,payload=96" ! '
+        'rtph264depay ! h264parse ! tee name=t '
+        't. ! queue ! avdec_h264 ! videoconvert ! autovideosink sync=false '
+        't. ! queue ! mpegtsmux ! filesink location=VC_Storage/output.ts '
+        '> h2_gst_receiver.log 2>&1 &'
+    )
+    h2.cmd(cmd)
+'''
 def start_video_receiver(h2):
     """
     Live view + recording:
@@ -263,6 +282,27 @@ def start_video_receiver(h2):
     h2.cmd(cmd)
 
 
+def start_video_receiver(h2):
+    """
+    Live view + recording:
+      - Shows video on screen (autovideosink)
+      - Saves H.264 to VC_Storage/output.ts
+    """
+    info('*** Starting video receiver on h2 (live view + VC_Storage/output.ts)\n')
+    h2.cmd('mkdir -p VC_Storage')
+
+    cmd = (
+        'gst-launch-1.0 -v '
+        'udpsrc port=5000 '
+        'caps="application/x-rtp,media=video,encoding-name=H264,clock-rate=90000,payload=96" ! '
+        'rtph264depay ! h264parse ! tee name=t '
+        't. ! queue ! avdec_h264 ! videoconvert ! autovideosink sync=false '
+        't. ! queue ! mpegtsmux ! filesink location=VC_Storage/output.ts '
+        '> h2_gst_receiver.log 2>&1 &'
+    )
+    h2.cmd(cmd)
+
+'''
 
 def run_video_closed_loop(net, h1, h2, s1, bottleneck_if):
     """
